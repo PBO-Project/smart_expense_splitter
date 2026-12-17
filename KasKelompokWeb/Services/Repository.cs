@@ -1,4 +1,4 @@
-﻿namespace KasKelompokWeb.Services;
+namespace KasKelompok.Services;
 
 public class Repository<T> : IRepository<T> where T : class
 {

@@ -1,0 +1,13 @@
+{
+  "name": "kaskelompok-web-css",
+  "private": true,
+  "description": "Hanya untuk build ulang CSS Tailwind (wwwroot/css/app.css). Tidak wajib untuk menjalankan aplikasi.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./Styles/app.tailwind.css -o ./wwwroot/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./Styles/app.tailwind.css -o ./wwwroot/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

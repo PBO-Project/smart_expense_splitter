@@ -110,6 +110,49 @@ namespace KasKelompok.Services
             return sb.ToString();
         }
 
+        /// <summary>
+        /// Rekap transparansi seluruh kas + hasil penyederhanaan utang (tombol "Kirim Rekap Tagihan ke WA")
+        /// </summary>
+        public string GenerateRekapWa(KasDatabase db, RingkasanKas ringkasan, IEnumerable<DebtTransfer> transfers)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine($"*REKAP TRANSPARANSI KAS — {db.NamaKelompok.ToUpperInvariant()}*");
+            sb.AppendLine($"Sisa Saldo Kas: *{FormatKas.Rupiah(ringkasan.SisaSaldoKas)}*");
+            sb.AppendLine($"Total Pengeluaran: {FormatKas.Rupiah(ringkasan.TotalSeluruhPengeluaran)}");
+            sb.AppendLine($"Dana Terkumpul: {FormatKas.Rupiah(ringkasan.TotalTerkumpulSemua)}");
+            sb.AppendLine($"Total Tunggakan: *{FormatKas.Rupiah(ringkasan.TotalKekuranganSemua)}*");
+            sb.AppendLine();
+            sb.AppendLine("*Daftar Tagihan:*");
+
+            if (db.PengeluaranList.Count == 0)
+            {
+                sb.AppendLine("- Belum ada pengeluaran");
+            }
+            for (int i = 0; i < db.PengeluaranList.Count; i++)
+            {
+                var p = db.PengeluaranList[i];
+                decimal kurang = HitungRekapStatus(p)["Kekurangan"];
+                string status = kurang == 0 ? "✅ LUNAS" : $"⏳ Kurang {FormatKas.Rupiah(kurang)}";
+                sb.AppendLine($"{i + 1}. {p.NamaPengeluaran} ({FormatKas.Rupiah(p.TotalBiaya)}) — {status}");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("*Penyelesaian Utang Talangan (Otomatis):*");
+            var list = transfers.ToList();
+            if (list.Count == 0)
+            {
+                sb.Append("- Tidak ada utang talangan antar anggota");
+            }
+            for (int i = 0; i < list.Count; i++)
+            {
+                var t = list[i];
+                sb.Append($"{i + 1}. {t.FromNama} ➔ {t.ToNama}: *{FormatKas.Rupiah(t.Amount)}*");
+                if (i < list.Count - 1) sb.AppendLine();
+            }
+
+            return sb.ToString();
+        }
+
         public string GenerateWhatsAppUrl(string pesan, string nomorTujuan = "")
         {
             string encoded = Uri.EscapeDataString(pesan);

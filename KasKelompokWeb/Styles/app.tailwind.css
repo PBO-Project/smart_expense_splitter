@@ -1,0 +1,109 @@
+/*
+  Sumber CSS (Tailwind v4). Hasil build-nya: wwwroot/css/app.css
+  Kalau mengubah class Tailwind di Views/ atau wwwroot/js/, build ulang dengan:
+    npm install
+    npm run build:css
+*/
+@import "tailwindcss" source(none);
+@source "../Views";
+@source "../wwwroot/js";
+
+/* ---------- Font (disimpan lokal, jadi tetap jalan tanpa internet) ---------- */
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2'); }
+
+/* ---------- Sama dengan src/index.css versi AI Studio ---------- */
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Animasi (pengganti motion/react & anime.js) ---------- */
+:root {
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Pindah halaman (Ringkasan / Tagihan / ...) */
+@keyframes kas-section-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes kas-section-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
+.kas-section-in { animation: kas-section-in 180ms var(--ease-out-soft) both; }
+.kas-section-out { animation: kas-section-out 150ms var(--ease-out-soft) both; }
+
+/* Muncul halus (kartu transfer utang, panel anggota) */
+@keyframes kas-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.kas-rise { animation: kas-rise 220ms var(--ease-out-soft) both; }
+
+/* Indikator menu aktif di sidebar yang bergeser */
+.kas-nav-indicator { transition: transform 180ms var(--ease-out-soft), height 180ms var(--ease-out-soft), opacity 120ms; }
+
+/* Modal & overlay */
+.kas-overlay[data-state="closed"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms ease, visibility 0s linear 220ms; }
+.kas-overlay[data-state="open"] { opacity: 1; visibility: visible; transition: opacity 160ms ease, visibility 0s; }
+.kas-modal-card { transition: opacity 200ms var(--ease-out-soft), transform 220ms var(--ease-out-soft); }
+.kas-overlay[data-state="closed"] .kas-modal-card { opacity: 0; transform: translateY(10px) scale(0.97); }
+.kas-overlay[data-state="open"] .kas-modal-card { opacity: 1; transform: none; }
+
+/* Drawer sidebar di HP */
+.kas-drawer-panel { transition: transform 220ms var(--ease-out-soft); }
+.kas-overlay[data-state="closed"] .kas-drawer-panel { transform: translateX(-260px); }
+.kas-overlay[data-state="open"] .kas-drawer-panel { transform: none; }
+
+/* Bar kategori tumbuh dari kiri */
+@keyframes kas-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.kas-bar-grow { animation: kas-bar-grow 540ms var(--ease-out-expo) both; }
+
+/* Garis putus-putus transfer utang mengalir */
+@keyframes kas-dash-flow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.debt-flow-line { animation: kas-dash-flow 900ms var(--ease-out-expo) both; }
+
+/* Ring progress dana terkumpul */
+.kas-ring-progress { transition: stroke-dashoffset 600ms cubic-bezier(0.33, 1, 0.68, 1); }
+
+/* Buka-tutup daftar pelunasan */
+.kas-collapse { transition: height 200ms var(--ease-out-soft), opacity 200ms var(--ease-out-soft); }
+
+/* Getar saat PIN salah */
+@keyframes kas-shake {
+  0% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+.kas-shake { animation: kas-shake 280ms ease-in-out; }
+
+/* Toast notifikasi kecil */
+.kas-toast { transition: opacity 180ms ease, transform 180ms var(--ease-out-soft); }
+.kas-toast[data-state="closed"] { opacity: 0; transform: translateY(8px); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

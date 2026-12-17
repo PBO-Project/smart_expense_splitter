@@ -6,4 +6,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Driver MySQL/MariaDB (otomatis diunduh dari NuGet saat build pertama) -->
+	  <PackageReference Include="MySqlConnector" Version="2.6.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- package.json hanya untuk build ulang CSS Tailwind, tidak ikut di-publish -->
+    <Content Update="package.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
 </Project>

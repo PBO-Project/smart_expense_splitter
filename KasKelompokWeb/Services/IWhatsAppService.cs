@@ -11,5 +11,6 @@ namespace KasKelompok.Services
         string GenerateBroadcastWa(Pengeluaran p, List<Siswa> siswaList);
         Dictionary<string, decimal> HitungRekapStatus(Pengeluaran p);
         string GenerateWhatsAppUrl(string pesan, string nomorTujuan = "");
+        string GenerateRekapWa(KasDatabase db, RingkasanKas ringkasan, IEnumerable<DebtTransfer> transfers);
     }
 }

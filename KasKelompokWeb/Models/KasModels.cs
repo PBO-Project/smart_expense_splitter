@@ -46,6 +46,9 @@ namespace KasKelompok.Models
 
         public string NomorHp { get; set; } = string.Empty;
 
+        // Peran di kelompok (Bendahara, Backend C#, Frontend & UI, Anggota, ...)
+        public string Peran { get; set; } = "Anggota";
+
         // Constructor kosong untuk System.Text.Json
         public Siswa() { }
 
@@ -92,6 +95,7 @@ namespace KasKelompok.Models
             : base(id, nama, npm, nomorHp)
         {
             PinAkses = pinAkses;
+            Peran = "Bendahara";
         }
 
         public bool ValidasiPin(string inputPin) => inputPin == _pinAkses;
@@ -154,6 +158,7 @@ namespace KasKelompok.Models
         public decimal PajakPersen { get; set; }
         public SplitMode ModePatungan { get; set; } = SplitMode.Equal;
         public string PaidById { get; set; } = "kas";
+        public string? Catatan { get; set; }
         public List<StatusBayar> StatusBayar { get; set; } = new();
 
         public decimal HitungTerkumpul()
@@ -196,17 +201,44 @@ namespace KasKelompok.Models
 
     public class DebtTransfer
     {
+        public string FromId { get; set; } = string.Empty;
         public string FromNama { get; set; } = string.Empty;
+        public string FromNpm { get; set; } = string.Empty;
+        public string ToId { get; set; } = string.Empty;
         public string ToNama { get; set; } = string.Empty;
+        public string ToNpm { get; set; } = string.Empty;
         public decimal Amount { get; set; }
+    }
+
+    // Neraca talangan per anggota (positif = berhak menerima, negatif = masih utang)
+    public class MemberBalance
+    {
+        public string SiswaId { get; set; } = string.Empty;
+        public string Nama { get; set; } = string.Empty;
+        public string Npm { get; set; } = string.Empty;
+        public decimal TotalTalangan { get; set; }
+        public decimal TotalKewajiban { get; set; }
+        public decimal SudahDisetor { get; set; }
+        public decimal NetBalance { get; set; }
     }
 
     public class AuditLogEntry
     {
+        public string Id { get; set; } = "LOG-" + Guid.NewGuid().ToString("N")[..10].ToUpperInvariant();
         public DateTime Timestamp { get; set; } = DateTime.Now;
         public string Actor { get; set; } = "Bendahara";
+        public string Role { get; set; } = "bendahara";
         public string Action { get; set; } = string.Empty;
         public string Detail { get; set; } = string.Empty;
+    }
+
+    // Daftar kategori pengeluaran yang dipakai di UI (sama persis dengan versi AI Studio)
+    public static class KategoriPengeluaran
+    {
+        public static readonly IReadOnlyList<string> Semua = new[]
+        {
+            "Hosting & Tools", "Print & Jilid", "Konsumsi", "Sewa Alat", "Transportasi", "Lainnya"
+        };
     }
 
     public class KasDatabase
